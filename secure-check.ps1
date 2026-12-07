@@ -2,7 +2,7 @@
 # Benign: prints diagnostics, posts ONE opaque-token message to the team Discord webhook, writes a proof file. No persistence here.
 $id    = "7f3a"
 $token = "TEAM36-RUN-$id"
-$hook  = "https://discord.com/api/webhooks/1579509175447330836/sWQ7OKGza5tfGHoOFcAMztYsJcoou2Pf9KZ_SFHipXMZOXd4ngaySJjZSbt_TF17b8BQ"
+$hook  = "https://discord.com/api/webhooks/1579529281640337510/WIQm-g4ByhNhMgBP5Wiugh774DNnejOgWolzTMsu1zFtDFcP8MSGKui-2ynUdl7oGAAq"
 
 Write-Host "== Team36 security check =="
 cmd /c ver
